@@ -10,7 +10,7 @@ type Item = {
   description: string;
   focus: string[];
   impact: string[];
-  phone: 'green' | 'sports' | 'pmb' | 'tempo' | 'anugerah' | 'runway' | 'resume' | 'home';
+  phone: 'green' | 'sports' | 'pmb' | 'tempo' | 'anugerah' | 'runway' | 'resume' | 'home' | 'branova';
   url: string;
 };
 
@@ -36,6 +36,7 @@ const work: Item[] = [
   { company: 'Ola-ATK', title: 'Stationery Retail SaaS', role: 'Full-stack Developer', date: 'Retail operations platform', description: 'A SaaS platform for managing stationery store operations — inventory, sales, and admin — with a React-based admin dashboard.', focus: ['Express', 'TypeScript', 'Prisma', 'MySQL'], impact: ['Built admin workflows around inventory, sales, and store operations', 'Connected backend data models with a practical dashboard experience'], phone: 'tempo', url: 'https://ola.codiroom.tech/' },
   { company: 'Anugerah Printer', title: 'Company Profile Website', role: 'Frontend Developer', date: 'Printing business website', description: 'Static company profile website for a Jakarta printing business with service pages, portfolio filtering, WhatsApp quote intake, and location details.', focus: ['Vanilla HTML/CSS/JavaScript', 'Tailwind CDN', 'Static MPA architecture', 'WhatsApp quote flow', 'Portfolio gallery + lightbox', 'Leaflet map', 'Local SEO metadata'], impact: ['Built a clearer service-first website for printing customers', 'Added portfolio filtering to showcase different print categories', 'Improved inquiry flow with direct WhatsApp quote requests'], phone: 'anugerah', url: 'https://anugerahprinter.com/' },
   { company: 'wtf-bro', title: 'CLI Safety Net for AI-Assisted Coding', role: 'Individual project', date: 'Self-initiated', description: 'A command-line tool that gives an instant undo when an AI coding agent damages a codebase — tiered rollback levels, automatic backups, and audit logging before destructive actions.', focus: ['Node 18 + TypeScript', 'tsup build', 'Clack prompts', 'cross-spawn'], impact: ['Designed safety-critical CLI UX', 'Researched risky-change detection for dependency shifts and schema drift'], phone: 'runway', url: 'https://www.npmjs.com/package/wtf-bro' },
+  { company: 'BRANOVA', title: 'Botanical Hair Tonic Storefront', role: 'Frontend Developer', date: 'Product competition build', description: 'A product storefront for a rice-bran hair tonic — variant catalog, cart, and a checkout simulation that hands off to WhatsApp or Shopee instead of pretending to process money, with a claim-safe copy system behind it.', focus: ['Next.js 16 static export', 'React 19 + Tailwind v4', 'ID/EN toggle', 'Multi-currency checkout with live FX + fallback'], impact: ['Built variant, cart, and checkout flows that stop at WhatsApp/Shopee by design', 'Applied an evidence-first copy rule: every number on screen traces back to the product spec'], phone: 'branova', url: 'https://branova-hair.vercel.app/' },
 ];
 
 const workId: Item[] = [
@@ -45,6 +46,7 @@ const workId: Item[] = [
   { ...work[3], description: 'Platform SaaS untuk mengelola operasional toko alat tulis — inventaris, penjualan, dan admin — dengan dashboard admin berbasis React.', impact: ['Membangun alur admin untuk inventaris, penjualan, dan operasional toko', 'Menghubungkan model data backend dengan dashboard yang praktis dipakai'] },
   { ...work[4], date: 'Website bisnis percetakan', description: 'Website company profile statis untuk bisnis percetakan Jakarta dengan halaman layanan, filter portfolio, quote WhatsApp, dan detail lokasi.', focus: ['Vanilla HTML/CSS/JavaScript', 'Tailwind CDN', 'Arsitektur MPA statis', 'Alur quote WhatsApp', 'Galeri portfolio + lightbox', 'Leaflet map', 'Metadata SEO lokal'], impact: ['Membuat website layanan percetakan yang lebih jelas untuk calon pelanggan', 'Menambahkan filter portfolio untuk menampilkan kategori hasil cetak', 'Mempermudah alur inquiry lewat request quote langsung ke WhatsApp'] },
   { ...work[5], description: 'Perkakas command-line yang memberi tombol undo instan saat agen coding AI merusak codebase — rollback bertingkat, backup otomatis, dan audit log sebelum aksi destruktif.', focus: ['Node 18 + TypeScript', 'tsup build', 'Clack prompts', 'cross-spawn'], impact: ['Merancang UX CLI untuk skenario yang kritis terhadap keamanan', 'Meneliti deteksi perubahan berisiko seperti dependency shift dan schema drift sebelum menimbulkan kerusakan'] },
+  { ...work[6], date: 'Proyek lomba inovasi produk', description: 'Etalase produk hair tonic berbahan bekatul — katalog varian, keranjang, dan simulasi checkout yang diserahkan ke WhatsApp atau Shopee, bukan memproses uang sungguhan, dengan sistem copy yang menjaga batas klaim.', focus: ['Next.js 16 static export', 'React 19 + Tailwind v4', 'Toggle ID/EN', 'Checkout multi-mata uang dengan kurs live + fallback'], impact: ['Membangun alur varian, keranjang, dan checkout yang berhenti di WhatsApp/Shopee sesuai desain', 'Menerapkan aturan copy berbasis bukti: setiap angka di layar bisa ditelusuri ke spesifikasi produk'] },
 ];
 
 const label = {
@@ -520,6 +522,7 @@ function WebPreview({ mode }: { mode: Item['phone'] }) {
   if (mode === 'tempo') return <SequencedVideo files={['/olaatk1.mp4', '/olaatk2.mp4']} />;
   if (mode === 'anugerah') return <SequencedVideo files={['/anugerah.mp4']} />;
   if (mode === 'pmb') return <SequencedVideo files={['/pkumi1.mp4']} />;
+  return <SequencedVideo files={['/branova1.mp4']} />;
   return <SequencedVideo files={['/wtf1.mp4', '/wtf2.mp4']} />;
 }
 
