@@ -502,6 +502,9 @@ function Phone({ mode }: { mode: Item['phone'] }) {
 }
 
 // Touch devices get tap-to-play only, so phones never autoplay-stream 63MB of previews.
+// Every video here is Chrome's MediaRecorder output: H.264 in a .webm container, no duration in the
+// header, so the browser cannot seek or know when it ends and shows a loading spinner forever.
+// Fix is on the files, not in here: remux to .mp4 (h264 is already mp4-native) with -movflags +faststart.
 const mobileScreen = () => window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
 
 function ImacMockup({ mode, label, theme }: { mode: Item['phone']; label: string; theme: Theme }) {
@@ -512,12 +515,12 @@ function ImacMockup({ mode, label, theme }: { mode: Item['phone']; label: string
 }
 
 function WebPreview({ mode }: { mode: Item['phone'] }) {
-  if (mode === 'green') return <SequencedVideo files={['/seiris1.webm', '/seiris2.webm']} />;
-  if (mode === 'sports') return <SequencedVideo files={['/z4-1.webm']} />;
-  if (mode === 'tempo') return <SequencedVideo files={['/olaatk1.webm', '/olaatk2.webm']} />;
-  if (mode === 'anugerah') return <SequencedVideo files={['/anugerah.webm']} />;
-  if (mode === 'pmb') return <SequencedVideo files={['/pkumi1.webm']} />;
-  return <SequencedVideo files={['/wtf1.webm', '/wtf2.webm']} />;
+  if (mode === 'green') return <SequencedVideo files={['/seiris1.mp4', '/seiris2.mp4']} />;
+  if (mode === 'sports') return <SequencedVideo files={['/z4-1.mp4']} />;
+  if (mode === 'tempo') return <SequencedVideo files={['/olaatk1.mp4', '/olaatk2.mp4']} />;
+  if (mode === 'anugerah') return <SequencedVideo files={['/anugerah.mp4']} />;
+  if (mode === 'pmb') return <SequencedVideo files={['/pkumi1.mp4']} />;
+  return <SequencedVideo files={['/wtf1.mp4', '/wtf2.mp4']} />;
 }
 
 function SequencedVideo({ files }: { files: string[] }) {
