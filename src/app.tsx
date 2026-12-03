@@ -501,32 +501,23 @@ function Phone({ mode }: { mode: Item['phone'] }) {
   </div>;
 }
 
-// Poster + preload="none": nothing but the tiny poster downloads until the video is on screen.
-// Touch devices get poster + tap-to-play only, so phones never stream 63MB of previews.
-// Poster paths match what scripts/posters.mjs derives from each video name (public/posters/<name>.webp).
+// Touch devices get tap-to-play only, so phones never autoplay-stream 63MB of previews.
 const mobileScreen = () => window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
 
 function ImacMockup({ mode, label, theme }: { mode: Item['phone']; label: string; theme: Theme }) {
   return <div className="imac transition-fade" key={mode}>
-    <a className="imac-crop" href={preview(mode).url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${label} in a new tab`}>
-      <img src={theme === 'dark' ? '/imacdark.webp' : '/imac.webp'} alt={`${label} website preview on iMac mockup`} />
-    </a>
+    <img src={theme === 'dark' ? '/imacdark.webp' : '/imac.webp'} alt={`${label} website preview on iMac mockup`} />
     <div className="imac-screen"><WebPreview mode={mode} /></div>
   </div>;
 }
 
-const preview = (mode: Item['phone']) => {
-  if (mode === 'green') return { files: ['/seiris1.webm', '/seiris2.webm'], url: work[0].url };
-  if (mode === 'sports') return { files: ['/z4-1.webm'], url: work[1].url };
-  if (mode === 'tempo') return { files: ['/olaatk1.webm', '/olaatk2.webm'], url: work[3].url };
-  if (mode === 'anugerah') return { files: ['/anugerah.webm'], url: work[4].url };
-  if (mode === 'pmb') return { files: ['/pkumi1.webm'], url: work[2].url };
-  return { files: ['/wtf1.webm', '/wtf2.webm'], url: work[5].url };
-};
-
 function WebPreview({ mode }: { mode: Item['phone'] }) {
-  const { files } = preview(mode);
-  return <SequencedVideo files={files} />;
+  if (mode === 'green') return <SequencedVideo files={['/seiris1.webm', '/seiris2.webm']} />;
+  if (mode === 'sports') return <SequencedVideo files={['/z4-1.webm']} />;
+  if (mode === 'tempo') return <SequencedVideo files={['/olaatk1.webm', '/olaatk2.webm']} />;
+  if (mode === 'anugerah') return <SequencedVideo files={['/anugerah.webm']} />;
+  if (mode === 'pmb') return <SequencedVideo files={['/pkumi1.webm']} />;
+  return <SequencedVideo files={['/wtf1.webm', '/wtf2.webm']} />;
 }
 
 function SequencedVideo({ files }: { files: string[] }) {
@@ -534,15 +525,11 @@ function SequencedVideo({ files }: { files: string[] }) {
   const [visible, setVisible] = useState(false);
   const [playing, setPlaying] = useState(true);
   const [flash, setFlash] = useState(true);
-  const [ready, setReady] = useState(false);
   const [manual, setManual] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const hide = useRef(0);
-  const poster = `/posters/${files[index].split('/').pop()!.replace(/\.webm$/, '.webp')}`;
   useEffect(() => {
-    // Index changes remount the <video>, so the skeleton has to come back too.
-    setReady(false);
     if (!visible) return;
     // Phones: wait for an explicit tap so play() never gets blocked by the browser.
     if (mobileScreen() && !manual) { setPlaying(false); return; }
@@ -569,8 +556,8 @@ function SequencedVideo({ files }: { files: string[] }) {
     window.clearTimeout(hide.current);
     hide.current = window.setTimeout(() => setFlash(false), 1200);
   };
-  return <div ref={ref} className={`web-video-wrap${ready ? ' is-ready' : ' is-loading'}`} onClick={toggle} role="button" aria-label={playing ? 'Pause preview' : 'Play preview'}>
-    {visible && <video ref={video} className={`web-video${ready ? ' is-ready' : ''}`} src={files[index]} poster={poster} autoPlay={!mobileScreen()} muted loop={index === files.length - 1} playsInline preload="none" onLoadedData={() => setReady(true)} onEnded={() => setIndex(i => Math.min(i + 1, files.length - 1))} />}
+  return <div ref={ref} className="web-video-wrap" onClick={toggle} role="button" aria-label={playing ? 'Pause preview' : 'Play preview'}>
+    {visible && <video ref={video} className="web-video" src={files[index]} autoPlay={!mobileScreen()} muted loop={index === files.length - 1} playsInline preload="metadata" onEnded={() => setIndex(i => Math.min(i + 1, files.length - 1))} />}
     <span className={`play-badge${!playing || flash ? ' show' : ''}`} aria-hidden="true">{playing
       ? <svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z" /></svg>
       : <svg viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>}</span>

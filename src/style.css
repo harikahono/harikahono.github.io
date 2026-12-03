@@ -216,12 +216,9 @@ html[data-theme="dark"] .phone { border-color: #000; box-shadow: 0 24px 80px rgb
 }
 .imac { position:relative; width:min(540px, 46vw); }
 .imac img { display:block; width:100%; height:auto; }
-.imac-crop { display:block; overflow:hidden; aspect-ratio:16/9; }
-.imac-crop img { width:100%; height:100%; object-fit:cover; object-position:top; }
 .imac-screen { position:absolute; left:7.7%; top:5.8%; width:84.6%; height:55%; overflow:hidden; background:#0b0d0c; }
 .web-preview { height:100%; padding:7% 8%; color:#f7f4eb; background:#111; font-size:clamp(8px, .85vw, 13px); }
-.web-video { width:100%; height:100%; object-fit:contain; display:block; opacity:0; transition:opacity .3s ease; }
-.web-video.is-ready { opacity:1; }
+.web-video { width:100%; height:100%; object-fit:contain; display:block; }
 .web-video-wrap { width:100%; height:100%; background:var(--skeleton); position:relative; cursor:pointer; transition:background-color .3s ease; }
 .web-video-wrap.is-loading { animation:skeleton-pulse 1.2s ease-in-out infinite; }
 .web-video-wrap.is-ready { background:#101010; }
