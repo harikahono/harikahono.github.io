@@ -522,7 +522,7 @@ function WebPreview({ mode }: { mode: Item['phone'] }) {
   if (mode === 'tempo') return <SequencedVideo files={['/olaatk1.mp4', '/olaatk2.mp4']} />;
   if (mode === 'anugerah') return <SequencedVideo files={['/anugerah.mp4']} />;
   if (mode === 'pmb') return <SequencedVideo files={['/pkumi1.mp4']} />;
-  return <SequencedVideo files={['/branova1.mp4']} />;
+  if (mode === 'branova') return <SequencedVideo files={['/branova1.mp4']} />;
   return <SequencedVideo files={['/wtf1.mp4', '/wtf2.mp4']} />;
 }
 
